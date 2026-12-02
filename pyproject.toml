@@ -1,0 +1,55 @@
+[project]
+name = "lazystr"
+authors = [{ name = "Tomas Roun", email = "tomas.roun8@gmail.com" }]
+description = "Lazy strings for Python"
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["i18n", "lazy", "lazystring"]
+license = "MIT"
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/tomasr8/lazystr"
+GitHub = "https://github.com/tomasr8/lazystr"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["D", "CPY", "PLW1641", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN001", "ANN201", "ANN202", "PLR2004", "S101"]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+
+[tool.ty.analysis]
+return-type-inference = "always"
+
+[tool.hatch.version]
+path = "lazystr/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lazystr"]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.6", "ty==0.0.108"]
