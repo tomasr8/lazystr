@@ -26,6 +26,11 @@ def test_format():
     assert f"Hello, {lz}!" == "Hello, world!"
 
 
+def test_len():
+    lz = LazyStr(lambda: "lazy")
+    assert len(lz) == 4
+
+
 def test_is_lazy_str():
     assert not is_lazy_str("foo")
     assert not is_lazy_str(None)
