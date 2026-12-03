@@ -1,6 +1,12 @@
-from collections.abc import Callable, Iterator
-from typing import Any, SupportsIndex
+from __future__ import annotations
 
+from typing import TYPE_CHECKING, Any, SupportsIndex
+
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterator
+
+    from typing_extensions import TypeIs
 
 __version__ = "1.0.0"
 
@@ -78,3 +84,7 @@ class LazyStr[**P]:
 
     def __ge__(self, other: StrLike) -> bool:
         return self.value >= other
+
+
+def is_lazy_str(obj: Any) -> TypeIs[LazyStr]:
+    return isinstance(obj, LazyStr)
