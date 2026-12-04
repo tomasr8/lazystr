@@ -4,7 +4,7 @@ from typing import Any
 from lazystr import LazyStr, is_lazy_str
 
 
-def _make_str[**P](*args: P.args, **kwargs: P.kwargs):
+def _make_str(*args: Any, **kwargs: Any):
     return f"lazy-{args!r}-{kwargs!r}"
 
 
