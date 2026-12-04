@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
     from typing_extensions import TypeIs
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 
 type StrLike = str | LazyStr
