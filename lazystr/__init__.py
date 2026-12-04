@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from functools import partial
 from typing import TYPE_CHECKING, Any, SupportsIndex
 
 
@@ -35,8 +36,8 @@ class LazyStr[**P]:
     def __repr__(self) -> str:
         return f"l{self.value!r}"
 
-    def __reduce__(self) -> tuple[type, tuple[Any, Any, Any]]:
-        return type(self), (self._f, self._args, self._kwargs)
+    def __reduce__(self) -> tuple:
+        return partial(type(self), self._f, *self._args, **self._kwargs), ()
 
     def __format__(self, format_spec: str) -> str:
         return format(self.value, format_spec)
